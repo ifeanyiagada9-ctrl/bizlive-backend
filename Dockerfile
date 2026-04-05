@@ -15,7 +15,7 @@ RUN pip install --upgrade pip \
 COPY . .
 
 # Hugging Face Spaces expects this port
-EXPOSE 7860
+EXPOSE 8000
 
 # Run your backend
 CMD ["python", "run.py"]
