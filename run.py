@@ -8,6 +8,10 @@ app = create_app()
 if os.getenv("AUTO_CREATE_TABLES", "1") == "1":
     with app.app_context():
         db.create_all()
+        
+@app.route("/healthss", methods=["GET"])
+def health_check():
+    return {"status": "ok"}, 200
 
 if __name__ == "__main__":
     socketio.run(
